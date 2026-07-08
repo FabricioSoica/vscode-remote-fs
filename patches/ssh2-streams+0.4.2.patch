@@ -1,0 +1,15 @@
+diff --git a/node_modules/ssh2-streams/lib/sftp.js b/node_modules/ssh2-streams/lib/sftp.js
+index 4b70f04..248ae21 100644
+--- a/node_modules/ssh2-streams/lib/sftp.js
++++ b/node_modules/ssh2-streams/lib/sftp.js
+@@ -6,7 +6,9 @@ var WritableStream = require('stream').Writable;
+ var constants = require('fs').constants || process.binding('constants');
+ var util = require('util');
+ var inherits = util.inherits;
+-var isDate = util.isDate;
++var isDate = util.isDate || function(d) {
++  return d instanceof Date;
++};
+ var listenerCount = require('events').EventEmitter.listenerCount;
+ var fs = require('fs');
+ 
